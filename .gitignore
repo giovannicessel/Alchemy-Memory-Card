@@ -1,0 +1,18 @@
+# Build artifacts
+bin/
+obj/
+GameBuild/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Runtime data
+ranking.json

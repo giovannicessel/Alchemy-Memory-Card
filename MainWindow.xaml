@@ -1,0 +1,116 @@
+<Window x:Class="MemoryGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+        Title="Alchemy Memory Card" Height="768" Width="1024"
+        WindowStartupLocation="CenterScreen"
+        Background="#222">
+    <Grid x:Name="RootGrid">
+        <!-- O Background será definido no Code-Behind -->
+        
+        <!-- SVG Watermark -->
+        <svgc:SvgViewbox x:Name="WatermarkLogo" Stretch="Uniform" Opacity="0.15" Margin="100" IsHitTestVisible="False"/>
+        
+        <Grid x:Name="MenuGrid" Visibility="Visible">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Memory Card" FontSize="70" FontWeight="Black" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,-10">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="15" ShadowDepth="5" Color="Black"/></TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="ALCHEMY" FontSize="50" FontWeight="Black" Foreground="Gold" HorizontalAlignment="Center" Margin="0,0,0,40">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="3" Color="Black"/></TextBlock.Effect>
+                </TextBlock>
+
+                <TextBlock Text="Digite seu nome (máx 20 chars):" FontSize="20" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="Black"/></TextBlock.Effect>
+                </TextBlock>
+                
+                <TextBox x:Name="PlayerNameBox" Width="300" Height="40" FontSize="22" FontWeight="Bold" MaxLength="20" 
+                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,0,30"
+                         Background="#DDFFFF" Foreground="DarkSlateGray"/>
+
+                <Button x:Name="MenuStartBtn" Content="JOGAR" FontSize="26" FontWeight="Bold" Width="200" Height="60" 
+                        Margin="0,0,0,20" Click="MenuStartBtn_Click" Cursor="Hand" Background="LightGreen"/>
+
+                <Button x:Name="MenuRankingBtn" Content="VER RANKING" FontSize="20" FontWeight="Bold" Width="200" Height="50" 
+                        Click="MenuRankingBtn_Click" Cursor="Hand" Background="LightSkyBlue"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ======================= -->
+        <!-- VIEW: TABULEIRO DO JOGO -->
+        <!-- ======================= -->
+        <Grid x:Name="GameGrid" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- HUD -->
+            <DockPanel Grid.Row="0" Margin="20" LastChildFill="False">
+                <StackPanel Orientation="Vertical" DockPanel.Dock="Left">
+                    <TextBlock x:Name="ScoreText" Text="Pontuação: 0" FontSize="28" FontWeight="Bold" Foreground="White">
+                        <TextBlock.Effect><DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="Black"/></TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="BonusText" Text="Bônus Atual: +0" FontSize="22" FontWeight="Bold" Foreground="Yellow">
+                        <TextBlock.Effect><DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="Black"/></TextBlock.Effect>
+                    </TextBlock>
+                </StackPanel>
+                
+                <TextBlock x:Name="TimeText" Text="Tempo: 00:00" FontSize="28" FontWeight="Bold" Foreground="White" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="Black"/></TextBlock.Effect>
+                </TextBlock>
+            </DockPanel>
+
+            <Viewbox Grid.Row="1" Margin="20" Stretch="Uniform">
+                <UniformGrid x:Name="CardsGrid" Columns="5" Rows="4" Width="800" Height="640">
+                    <!-- Cards dinâmicos -->
+                </UniformGrid>
+            </Viewbox>
+        </Grid>
+
+        <!-- ======================= -->
+        <!-- VIEW: RANKING           -->
+        <!-- ======================= -->
+        <Grid x:Name="RankingGrid" Visibility="Hidden">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="600">
+                <TextBlock Text="TOP 10 JOGADORES" FontSize="40" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <TextBlock.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="3" Color="Black"/></TextBlock.Effect>
+                </TextBlock>
+
+                <!-- Cabeçalho do Ranking -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Nome" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Grid.Column="1" Text="Tempo" FontSize="22" FontWeight="Bold" Foreground="White" TextAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="Pontos" FontSize="22" FontWeight="Bold" Foreground="White" TextAlignment="Right"/>
+                </Grid>
+
+                <!-- Lista de Ranking (Populado no Code-Behind) -->
+                <ItemsControl x:Name="RankingList" Background="#44000000" Padding="10">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding PlayerName}" FontSize="20" Foreground="White"/>
+                                <TextBlock Grid.Column="1" Text="{Binding TimeSeconds, StringFormat={}{0}s}" FontSize="20" Foreground="Cyan" TextAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Score}" FontSize="20" FontWeight="Bold" Foreground="LightGreen" TextAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Content="VOLTAR AO MENU" FontSize="20" FontWeight="Bold" Width="220" Height="50" 
+                        Margin="0,30,0,0" Click="BackToMenuBtn_Click" Cursor="Hand" Background="LightCoral"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>
